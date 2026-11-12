@@ -1,5 +1,14 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
+# ---
+# title: generate_content_12
+# description: 러닝 SQL 실습 트랙(practice/12_learning_sql)의 스캐폴드를 만들고 검증하는 생성기
+# authors: [coralstay]
+# license: AGPL-3.0-only
+# status: draft
+# created_date: '2026-11-06'
+# updated_date: '2026-11-06'
+# ---
 """
 Generator for Content 12: 러닝 SQL (Learning SQL)
 -> practice/12_learning_sql/

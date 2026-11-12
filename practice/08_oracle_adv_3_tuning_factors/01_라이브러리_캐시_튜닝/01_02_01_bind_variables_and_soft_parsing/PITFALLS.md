@@ -1,3 +1,12 @@
+---
+title: PITFALLS
+description: '08_oracle_adv_3_tuning_factors 책 01_라이브러리_캐시_튜닝 장 01_02_01_bind_variables_and_soft_parsing 절의 실습에서 놓치기 쉬운 함정을 정리한 과제 문서(생성 파일)'
+authors: [coralstay]
+license: AGPL-3.0-only
+status: draft
+created_date: '2026-11-06'
+updated_date: '2026-11-06'
+---
 # ⚠️ 08_oracle_adv_3_tuning_factors — 01_라이브러리_캐시_튜닝 / 01_02_01_bind_variables_and_soft_parsing Pitfalls (실습 과제)
 
 ## 1. 언제 제대로 동작하지 않는가 (Failure Modes & Edge Cases)

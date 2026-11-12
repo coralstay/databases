@@ -1,3 +1,12 @@
+---
+title: PITFALLS
+description: '12_learning_sql 책 11_조건부_로직 장 11_02_01_case_expression_pivot 절의 실습에서 놓치기 쉬운 함정을 정리한 과제 문서(생성 파일)'
+authors: [coralstay]
+license: AGPL-3.0-only
+status: draft
+created_date: '2026-11-06'
+updated_date: '2026-11-06'
+---
 # ⚠️ 12_learning_sql — 11_조건부_로직 / 11_02_01_case_expression_pivot Pitfalls (실습 과제)
 
 ## 1. 언제 제대로 동작하지 않는가 (Failure Modes & Edge Cases)

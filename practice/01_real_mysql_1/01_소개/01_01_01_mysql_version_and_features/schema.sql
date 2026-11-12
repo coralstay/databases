@@ -1,3 +1,12 @@
+-- ---
+-- title: schema
+-- description: '01_real_mysql_1 책 01_소개 장 01_01_01_mysql_version_and_features 절의 실습 환경을 만드는 스키마와 목(Mock) 데이터 준비 스크립트(생성 파일)'
+-- authors: [coralstay]
+-- license: AGPL-3.0-only
+-- status: draft
+-- created_date: '2026-11-06'
+-- updated_date: '2026-11-06'
+-- ---
 -- @engine: mysql
 -- [사전 준비 스키마 및 Mock Data]
 -- MySQL 엔진 상태 확인용 기본 쿼리

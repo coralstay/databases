@@ -1,3 +1,12 @@
+-- ---
+-- title: test
+-- description: '01_real_mysql_1 책 03_사용자_및_권한 장 03_05_01_role_based_access_control 절의 실습 정답을 자동 검증하는 테스트 스크립트(생성 파일)'
+-- authors: [coralstay]
+-- license: AGPL-3.0-only
+-- status: draft
+-- created_date: '2026-11-06'
+-- updated_date: '2026-11-06'
+-- ---
 -- @engine: mysql
 -- 검증 테스트 스크립트
 SELECT COUNT(*) >= 0 AS test_passed;

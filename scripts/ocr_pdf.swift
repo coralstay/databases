@@ -1,3 +1,12 @@
+// ---
+// title: ocr_pdf
+// description: macOS Vision으로 PDF 쪽을 한국어·영어 OCR해 쪽마다 텍스트 파일로 저장하는 도서 목차 추출 도구
+// authors: [coralstay]
+// license: AGPL-3.0-only
+// status: draft
+// created_date: '2026-11-06'
+// updated_date: '2026-11-06'
+// ---
 import Foundation
 import PDFKit
 import Vision

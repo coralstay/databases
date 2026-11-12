@@ -1,5 +1,14 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
+# ---
+# title: locate
+# description: 실습 파일·폴더의 도서·장·절·페이지·타겟 DBMS를 README와 레지스트리에서 읽어 카드나 JSON으로 보여주고 키워드 검색과 목차 트리를 제공하는 네비게이터
+# authors: [coralstay]
+# license: AGPL-3.0-only
+# status: draft
+# created_date: '2026-11-06'
+# updated_date: '2026-11-06'
+# ---
 """
 scripts/locate.py
 실습 파일의 정확한 도서명, 몇 장, 몇 절, 몇 문단(항목/스텝), 페이지 번호, 타겟 DBMS를
@@ -28,7 +37,7 @@ PRACTICE_DIR = REPO_ROOT / "practice"
 sys.path.insert(0, str(REPO_ROOT / "scripts"))
 try:
     from content_registry import CONTENTS, get_content_by_path, get_content_by_slug
-except ImportError:
+except ImportError:  # ---- 1
     CONTENTS = []
     get_content_by_path = lambda p: None
     get_content_by_slug = lambda s: None
@@ -96,7 +105,7 @@ def parse_item_info(target_path: Path) -> Dict[str, Any]:
         try:
             content = readme_file.read_text(encoding="utf-8", errors="ignore")
             # 1. Title 및 페이지 추출: # [08_03_01] 8.3 B-Tree 인덱스 스캔 방식: 레인지 스캔 (p.215)
-            h1_match = re.search(r"^#\s+\[(.*?)\]\s+(.*?)(?:\s+\(p\.?(\d+)\))?$", content, re.MULTILINE)
+            h1_match = re.search(r"^#\s+\[(.*?)\]\s+(.*?)(?:\s+\(p\.?(\d+)\))?$", content, re.MULTILINE)  # ---- 2
             if h1_match:
                 title_text = h1_match.group(2).strip()
                 if h1_match.group(3):
@@ -124,7 +133,7 @@ def parse_item_info(target_path: Path) -> Dict[str, Any]:
     if active_file.exists() and active_file.is_file():
         try:
             code_text = active_file.read_text(encoding="utf-8", errors="ignore")
-            snip_match = re.search(r'@snippet\s*\(\s*["\']([^"\']+)["\']\s*\)', code_text)
+            snip_match = re.search(r'@snippet\s*\(\s*["\']([^"\']+)["\']\s*\)', code_text)  # ---- 3
             if not snip_match and readme_file.exists():
                 r_text = readme_file.read_text(encoding="utf-8", errors="ignore")
                 snip_match = re.search(r'@snippet\s*\(\s*["\']([^"\']+)["\']\s*\)', r_text)
@@ -199,7 +208,7 @@ def search_items(query: str, limit: int = 20) -> List[Dict[str, Any]]:
             combined_text = posix_path + " " + " ".join(file_texts)
 
             # 모든 검색어 토큰이 포함되어 있는지 확인
-            if all(term in combined_text for term in terms):
+            if all(term in combined_text for term in terms):  # ---- 4
                 matches.append(parse_item_info(p))
                 if len(matches) >= limit:
                     break
@@ -225,7 +234,7 @@ def print_tree(filter_term: Optional[str] = None):
         if filter_term and filter_term.lower() not in cf.name.lower() and filter_term.lower() not in title.lower():
             continue
 
-        item_count = sum(1 for _ in cf.rglob("main.sql")) + sum(1 for _ in cf.rglob("main.js"))
+        item_count = sum(1 for _ in cf.rglob("main.sql")) + sum(1 for _ in cf.rglob("main.js"))  # ---- 5
         print(f"\n📁 [{cf.name}] {title} (타겟: {dbms}, 총 {item_count}개 실습)")
         for ch in sorted(cf.iterdir()):
             if not ch.is_dir() or ch.name.startswith("."):
@@ -282,3 +291,19 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+# ======== 노트 ========
+# 1 레지스트리 없이도 동작
+#   설명: content_registry를 못 불러오면 빈 목록과 항상 None을 돌려주는 람다로 대체한다. 그러면 도서명과 PDF 이름은 비지만 경로 기반 카드는 계속 나온다.
+#   관련: scripts/content_registry.py
+# 2 README 제목 형식에 의존
+#   설명: scaffold_engine.render_readme가 쓰는 "# [번호] 제목 (페이지)" 형식을 정규식으로 되읽는다. 생성기의 제목 줄 형식을 바꾸면 여기도 같이 고쳐야 페이지 번호가 나온다.
+#   관련: scripts/scaffold_engine.py
+# 3 스니펫 탐색 순서
+#   설명: main 파일에서 @snippet("설명") 태그를 먼저 찾고 없을 때만 README에서 찾는다. 학습자가 직접 단 태그를 생성된 문서보다 우선한다.
+#   관련: scripts/snippets.py
+# 4 AND 검색
+#   설명: 검색어를 공백으로 나눠 모든 토큰이 경로나 파일 내용에 있어야 일치로 본다. 소문자로 맞춰 대소문자를 구분하지 않는다.
+# 5 실습 개수 기준은 main 파일
+#   설명: 실습 항목 수를 main.sql과 main.js 개수로 센다. 학습자가 main을 지우면 개수가 줄고, main.*은 헤더 대상이 아니라도 이 집계에는 남는다.
+#   관련: .source-header.json

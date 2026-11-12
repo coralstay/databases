@@ -1,3 +1,12 @@
+---
+title: PROJECT_STRUCTURE
+description: 저장소의 설계 원칙(SSOT, 데이터와 생성 엔진 분리, 학습자 코드 보호)과 디렉터리·파일별 존재 이유를 규정한 구조 명세
+authors: [coralstay]
+license: AGPL-3.0-only
+status: draft
+created_date: '2026-11-06'
+updated_date: '2026-11-06'
+---
 # 🏗️ Databases & SQL 프로젝트 구조 및 아키텍처 설계 명세서 (PROJECT_STRUCTURE.md)
 
 > 📌 이 문서는 `~/githubs/stoneCpp`의 클론 타이핑·자동 스캐폴딩·단위 검증 아키텍처 철학을 계승하여 본 저장소의 모든 디렉터리와 파일의 존재 이유, 데이터 흐름, 설계 의도를 상세히 규정한 표준 명세서입니다.

@@ -1,4 +1,13 @@
 # -*- coding: utf-8 -*-
+# ---
+# title: scaffold_engine
+# description: 콘텐츠별 ITEMS 데이터셋에서 README·schema·main·test·expected_output 스캐폴드를 만들고 target_code를 전수 검증하는 공통 생성 엔진
+# authors: [coralstay]
+# license: AGPL-3.0-only
+# status: draft
+# created_date: '2026-11-06'
+# updated_date: '2026-11-06'
+# ---
 """
 공통 스캐폴딩 생성 엔진 (Scaffold Engine).
 콘텐츠별 데이터셋(ITEMS)을 입력받아 practice/<content_slug>/<절>/<항목>/ 디렉터리와
@@ -14,7 +23,7 @@ import tempfile
 from pathlib import Path
 from typing import List, Dict, Any
 
-REPO_ROOT = Path(__file__).resolve().parent.parent
+REPO_ROOT = Path(__file__).resolve().parent.parent  # ---- 1
 
 def render_readme(item: Dict[str, Any], content_info) -> str:
     num = item.get("num", "")
@@ -92,7 +101,7 @@ def render_main_skeleton(item: Dict[str, Any], content_info) -> str:
     steps = item.get("steps", [])
 
     is_mongo = engine == "mongo"
-    comment = "//" if is_mongo else "--"
+    comment = "//" if is_mongo else "--"  # ---- 2
 
     step_lines = "\n".join(f"{comment} {s}" for s in steps) if steps else f"{comment} README.md 의 목표 쿼리를 보며 직접 타이핑해 보세요."
 
@@ -154,7 +163,7 @@ def scaffold_content(content_id: str, items: List[Dict[str, Any]], force: bool =
         schema_code = item.get("schema_fixtures", "").strip()
         comment = "//" if code_ext == "js" else "--"
         schema_header = f"{comment} @engine: {engine}\n{comment} [사전 준비 스키마 및 Mock Data]\n"
-        schema_file.write_text(schema_header + schema_code + "\n", encoding="utf-8")
+        schema_file.write_text(schema_header + schema_code + "\n", encoding="utf-8")  # ---- 3
 
         # 3. expected_output.txt
         expected_output = item.get("expected_output", "").strip()
@@ -164,7 +173,7 @@ def scaffold_content(content_id: str, items: List[Dict[str, Any]], force: bool =
         test_file.write_text(render_test_skeleton(item, content_info), encoding="utf-8")
 
         # 5. main.sql (사용자 작성 코드 보존: force=False 이고 이미 존재하면 스킵!)
-        if main_file.exists() and not force:
+        if main_file.exists() and not force:  # ---- 4
             skipped_count += 1
         else:
             main_file.write_text(render_main_skeleton(item, content_info), encoding="utf-8")
@@ -195,7 +204,7 @@ def verify_content(content_id: str, items: List[Dict[str, Any]]) -> bool:
             continue
 
         # 2. SQLite / Multi-DB 엔진인 경우 인메모리 완전 실행 검증
-        if engine in ("sqlite", "sqlite3", "multi"):
+        if engine in ("sqlite", "sqlite3", "multi"):  # ---- 5
             import sqlite3
             try:
                 conn = sqlite3.connect(":memory:")
@@ -213,7 +222,7 @@ def verify_content(content_id: str, items: List[Dict[str, Any]]) -> bool:
                 print(f"  [FAIL] {num}_{slug}: {e}", file=sys.stderr)
         else:
             # 3. 괄호/따옴표 짝 및 문법 기초 무결성 검증
-            paren_balance = target_code.count("(") - target_code.count(")")
+            paren_balance = target_code.count("(") - target_code.count(")")  # ---- 6
             if paren_balance != 0:
                 failed.append((num, slug, f"괄호 불일치: '(' {target_code.count('(')}개 vs ')' {target_code.count(')')}개"))
                 print(f"  [FAIL] {num}_{slug}: 괄호 불일치", file=sys.stderr)
@@ -230,3 +239,18 @@ def verify_content(content_id: str, items: List[Dict[str, Any]]) -> bool:
 scaffold_book = scaffold_content
 verify_book = verify_content
 
+# ======== 노트 ========
+# 1 저장소 루트 기준 경로
+#   설명: 스크립트 위치(scripts/)의 부모를 REPO_ROOT로 잡아, 생성 대상 practice/ 경로가 실행한 디렉터리와 무관하게 같게 한다.
+# 2 주석 접두사 선택
+#   설명: MongoDB 실습은 JS라서 //, 나머지는 SQL이라서 --를 쓴다. main 스켈레톤의 주석 헤더와 파일 확장자가 같은 규칙을 따른다.
+#   관련: scripts/runner_core.py (@engine 주석을 정규식으로 읽어 엔진을 판별)
+# 3 schema 파일은 항상 덮어쓴다
+#   설명: schema.sql/js와 test, README는 데이터셋(ITEMS)에서 만들어지는 생성물이라 매번 새로 쓴다. 따라서 이 엔진을 다시 돌리면 그 파일에 단 source-header 헤더가 지워진다.
+#   관련: .source-header.json (practice/**/main.*만 제외)
+# 4 학습자 코드 보존
+#   설명: main 파일은 학습자가 직접 타이핑하는 곳이라 이미 있으면 --force 없이는 덮어쓰지 않는다. 그래서 main.*만 헤더 대상에서 빠진다.
+# 5 SQLite만 실제 실행 검증
+#   설명: 컨테이너 없이 돌릴 수 있는 sqlite/multi 엔진은 인메모리 DB에서 schema와 target_code를 실제로 실행한다. 다른 엔진은 컨테이너가 필요해 아래 괄호 검사로 대신한다.
+# 6 괄호 짝 검사
+#   설명: 컨테이너 없이 할 수 있는 최소한의 구문 검사다. 여는 괄호와 닫는 괄호 수만 비교하므로 문자열 안의 괄호나 다른 문법 오류는 잡지 못한다.

@@ -1,3 +1,12 @@
+# ---
+# title: docker-compose
+# description: compose.yaml과 내용이 같은 옛 이름의 Compose 명세(MySQL·PostgreSQL·MongoDB·Oracle 실습 컨테이너 네 개)
+# authors: [coralstay]
+# license: AGPL-3.0-only
+# status: draft
+# created_date: '2026-11-06'
+# updated_date: '2026-11-06'
+# ---
 # ==============================================================================
 # Database Containers Specification (OrbStack & Podman 호환 OCI 표준 Compose)
 # ==============================================================================

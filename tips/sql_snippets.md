@@ -1,3 +1,12 @@
+---
+title: sql_snippets
+description: 57개 핵심 SQL·NoSQL 스니펫을 목차와 출처 위치와 함께 모은 모음집으로, snippets.sh --export가 만든 문서
+authors: [coralstay]
+license: AGPL-3.0-only
+status: draft
+created_date: '2026-11-06'
+updated_date: '2026-11-06'
+---
 # 📚 Database & SQL 핵심 스니펫 모음집 (Cheat Sheet)
 
 > 이 문서는 `./scripts/snippets.sh --export` 명령에 의해 자동 생성되었습니다.

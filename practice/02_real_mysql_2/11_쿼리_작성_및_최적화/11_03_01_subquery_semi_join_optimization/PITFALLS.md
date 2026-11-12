@@ -1,3 +1,12 @@
+---
+title: PITFALLS
+description: '02_real_mysql_2 책 11_쿼리_작성_및_최적화 장 11_03_01_subquery_semi_join_optimization 절의 실습에서 놓치기 쉬운 함정을 정리한 과제 문서(생성 파일)'
+authors: [coralstay]
+license: AGPL-3.0-only
+status: draft
+created_date: '2026-11-06'
+updated_date: '2026-11-06'
+---
 # ⚠️ 02_real_mysql_2 — 11_쿼리_작성_및_최적화 / 11_03_01_subquery_semi_join_optimization Pitfalls (실습 과제)
 
 ## 1. 언제 제대로 동작하지 않는가 (Failure Modes & Edge Cases)

@@ -1,4 +1,13 @@
 #!/usr/bin/env bash
+# ---
+# title: reset
+# description: 실습 폴더의 main.*/test.*를 .skeleton/ 사본으로 되돌려 처음 상태로 복원하는 리셋 도구
+# authors: [coralstay]
+# license: AGPL-3.0-only
+# status: draft
+# created_date: '2026-11-06'
+# updated_date: '2026-11-06'
+# ---
 # 실습 과제(main.* / test.*)를 초기 스켈레톤(.skeleton/) 상태로 복원하는 리셋 도구
 set -euo pipefail
 

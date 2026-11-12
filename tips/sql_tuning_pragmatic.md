@@ -1,3 +1,12 @@
+---
+title: sql_tuning_pragmatic
+description: 인덱스 스캔 범위·랜덤 액세스·소트 생략의 3단계 튜닝 원리와 조인·실행 계획 분석 요령을 압축한 실무 가이드
+authors: [coralstay]
+license: AGPL-3.0-only
+status: draft
+created_date: '2026-11-06'
+updated_date: '2026-11-06'
+---
 # 🚀 실전 SQL 튜닝 및 인덱스 설계 실용 가이드 (Pragmatic SQL Tuning)
 
 > 이 문서는 본 워크스페이스의 18권 도서(특히 *친절한 SQL 튜닝*, *Real MySQL*, *오라클 성능 고도화*, *SQL 안티패턴*)에서 다루는 실무 핵심 튜닝 원리와 방법론을 압축 정리한 가이드입니다.

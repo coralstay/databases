@@ -1,4 +1,13 @@
 #!/usr/bin/env bash
+# ---
+# title: run
+# description: 실습 폴더 또는 main.sql 하나를 runner_core.py로 실행해 결과를 보여주는 래퍼
+# authors: [coralstay]
+# license: AGPL-3.0-only
+# status: draft
+# created_date: '2026-11-06'
+# updated_date: '2026-11-06'
+# ---
 # ==============================================================================
 # Database / SQL Runner
 # 사용법:

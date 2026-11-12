@@ -1,3 +1,12 @@
+---
+title: PITFALLS
+description: '14_sql_antipatterns 책 13_공포의_알수없음_NULL 장 13_01_01_null_safe_comparison_coalesce 절의 실습에서 놓치기 쉬운 함정을 정리한 과제 문서(생성 파일)'
+authors: [coralstay]
+license: AGPL-3.0-only
+status: draft
+created_date: '2026-11-06'
+updated_date: '2026-11-06'
+---
 # ⚠️ 14_sql_antipatterns — 13_공포의_알수없음_NULL / 13_01_01_null_safe_comparison_coalesce Pitfalls (실습 과제)
 
 ## 1. 언제 제대로 동작하지 않는가 (Failure Modes & Edge Cases)

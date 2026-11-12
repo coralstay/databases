@@ -1,3 +1,12 @@
+---
+title: DATABASE_SYSTEMS
+description: 지원하는 7대 DBMS의 런타임 환경·포트·계정·공식 문서 위치와 SQL 방언 호환 매트릭스를 정리한 색인 명세
+authors: [coralstay]
+license: AGPL-3.0-only
+status: draft
+created_date: '2026-11-06'
+updated_date: '2026-11-06'
+---
 # 🧭 7대 데이터베이스 시스템 및 SQL 표준 매핑 인덱스 (Database Systems Index)
 
 > ⚙️ **이 문서는 본 저장소에서 지원하는 7대 데이터베이스(MySQL, PostgreSQL, Oracle, MongoDB, SQLite, DuckDB, MSSQL)의 런타임 환경, 접속 정보, 공식 문서 위치, SQL 표준 호환성 매트릭스를 단일 진실 공급원(SSOT)으로 정의한 색인 명세서입니다.**

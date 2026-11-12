@@ -1,5 +1,14 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
+# ---
+# title: generate_content_18
+# description: SQLP 자격검정 실전문제 2 실습 트랙(practice/18_sqlp_2)의 스캐폴드를 만들고 검증하는 생성기
+# authors: [coralstay]
+# license: AGPL-3.0-only
+# status: draft
+# created_date: '2026-11-06'
+# updated_date: '2026-11-06'
+# ---
 """
 Generator for Content 18: SQLP 자격검정 실전문제 2
 -> practice/18_sqlp_2/

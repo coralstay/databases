@@ -1,5 +1,14 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
+# ---
+# title: runner_core
+# description: 실습 폴더나 SQL/JS 파일의 @engine 주석을 읽어 알맞은 DBMS 컨테이너(또는 로컬 SQLite)로 실행하고 결과를 출력하는 실행 엔진
+# authors: [coralstay]
+# license: AGPL-3.0-only
+# status: draft
+# created_date: '2026-11-06'
+# updated_date: '2026-11-06'
+# ---
 """
 Database Universal Execution Engine (Podman Primary).
 디렉터리 또는 SQL/JS 파일을 입력받아 적합한 DBMS로 라우팅하고 실행 결과를 서식화하여 출력합니다.

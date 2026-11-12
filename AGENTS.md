@@ -1,3 +1,12 @@
+---
+title: AGENTS
+description: AI 페어 프로그래밍 에이전트가 실습 사용법 질문에 PRACTICE_GUIDE 기반 폐쇄 루프 사이클로 답하도록 정한 저장소 지침
+authors: [coralstay]
+license: AGPL-3.0-only
+status: draft
+created_date: '2026-11-06'
+updated_date: '2026-11-06'
+---
 # databases AI Pair-Programming Guidelines & Agent Memory
 
 ## 🎯 1. 프로젝트 목적 및 핵심 워크플로우

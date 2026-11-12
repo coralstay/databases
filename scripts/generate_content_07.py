@@ -1,5 +1,14 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
+# ---
+# title: generate_content_07
+# description: 오라클 성능 고도화(옵티마이저와 쿼리 변환) 실습 트랙(practice/07_oracle_adv_optimizer_rewrite)의 스캐폴드를 만들고 검증하는 생성기
+# authors: [coralstay]
+# license: AGPL-3.0-only
+# status: draft
+# created_date: '2026-11-06'
+# updated_date: '2026-11-06'
+# ---
 """
 Generator for Content 07: 오라클 성능 고도화 (옵티마이저와 쿼리변환)
 -> practice/07_oracle_adv_optimizer_rewrite/
