@@ -47,6 +47,7 @@ try:
     import locate
 except ImportError:
     locate = None
+from header_keep import keep_header
 
 SNIPPET_TAG_RE = re.compile(
     r'(?:--|//|/\*)\s*@snippet(?:\s*\((?P<arg>(?:[^()\\]|\\.|"[^"]*"|\'[^\']*\')*)\))?'
@@ -305,7 +306,7 @@ def export_markdown(snippets: List[SqlSnippet], out_path: Path):
         ])
 
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    out_path.write_text("\n".join(lines), encoding="utf-8")  # ---- 6
+    out_path.write_text(keep_header(out_path, "\n".join(lines)), encoding="utf-8")  # ---- 6
     print(f"✨ [내보내기 완료] 총 {len(snippets)}개 스니펫이 마크다운 문서로 저장되었습니다: {out_path}")
 
 
@@ -363,7 +364,7 @@ code_hash: "{s.code_hash}"
 ./scripts/test.sh {Path(s.rel_path).parent}
 ```
 """
-        post_file.write_text(content, encoding="utf-8")
+        post_file.write_text(keep_header(post_file, content), encoding="utf-8")
 
     print(f"✨ [블로그 포스트 발행 완료] 총 {len(snippets)}개 포스트가 tips/posts/ 에 생성되었습니다.")
 
@@ -447,5 +448,5 @@ if __name__ == "__main__":
 #   설명: 레지스트리에 같은 제목이 있고 해시까지 같으면 VERIFIED, 제목은 있는데 해시가 다르면 OUTDATED, 제목이 없으면 PENDING_REVIEW다.
 #   관련: tips/snippets_registry.json
 # 6 생성 문서 덮어쓰기
-#   설명: tips/snippets.md는 이 함수가 매번 통째로 다시 쓰는 생성물이다. 손으로 단 source-header 헤더는 --export를 돌리면 사라진다.
+#   설명: tips/snippets.md는 이 함수가 매번 통째로 다시 쓰는 생성물이다. 손으로 단 source-header 헤더는 쓰기 직전에 scripts/header_keep.py의 keep_header가 기존 파일 맨 위에서 읽어 새 내용 앞에 그대로 붙이므로 --export를 다시 돌려도 남는다. 블로그 포스트(--export-blog)도 같다.
 #   관련: tips/snippets.md
