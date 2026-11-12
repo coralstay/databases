@@ -1,4 +1,13 @@
 #!/usr/bin/env bash
+# ---
+# title: test_all
+# description: practice/ 아래 모든 test.sql·test.js를 차례로 돌려 통과·점검 필요 개수를 요약하는 전체 검증 실행기
+# authors: [coralstay]
+# license: AGPL-3.0-only
+# status: draft
+# created_date: '2026-11-06'
+# updated_date: '2026-11-06'
+# ---
 # ==============================================================================
 # All Practice Items Verification Runner (equivalent to build_all.sh in stoneCpp)
 # practice/ 아래의 모든 test.sql / test.js 를 순차적으로 검증합니다.

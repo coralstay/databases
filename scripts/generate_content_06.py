@@ -1,5 +1,14 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
+# ---
+# title: generate_content_06
+# description: 오라클 성능 고도화(소트 튜닝과 파티션 병렬처리) 실습 트랙(practice/06_oracle_adv_sort_partition)의 스캐폴드를 만들고 검증하는 생성기
+# authors: [coralstay]
+# license: AGPL-3.0-only
+# status: draft
+# created_date: '2026-11-06'
+# updated_date: '2026-11-06'
+# ---
 """
 Generator for Content 06: 오라클 성능 고도화 (소트튜닝과 파티션 병렬처리)
 -> practice/06_oracle_adv_sort_partition/

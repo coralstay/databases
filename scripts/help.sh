@@ -1,4 +1,13 @@
 #!/usr/bin/env bash
+# ---
+# title: help
+# description: 컨테이너 관리·실습 실행·검증·스니펫·생성기 명령을 한눈에 보여주는 통합 치트시트 출력기
+# authors: [coralstay]
+# license: AGPL-3.0-only
+# status: draft
+# created_date: '2026-11-06'
+# updated_date: '2026-11-06'
+# ---
 set -euo pipefail
 
 cat << 'EOF'

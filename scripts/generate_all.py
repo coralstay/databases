@@ -1,5 +1,14 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
+# ---
+# title: generate_all
+# description: 18개 generate_content_*.py 생성기를 차례로 돌려 전 도서의 실습 스캐폴드를 일괄 생성하거나 전수 검증하는 마스터 스크립트
+# authors: [coralstay]
+# license: AGPL-3.0-only
+# status: draft
+# created_date: '2026-11-06'
+# updated_date: '2026-11-06'
+# ---
 """
 Master Generator for All 18 Contents.
 등록된 모든 도서/콘텐츠의 실습 스캐폴드를 일괄 생성하거나, --verify 옵션으로 전수 검증합니다.

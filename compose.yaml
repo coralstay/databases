@@ -1,3 +1,12 @@
+# ---
+# title: compose
+# description: MySQL 8.4·PostgreSQL 17·MongoDB 7·Oracle Free 실습용 컨테이너 네 개의 이미지, 포트, 메모리 한도, 볼륨을 정의하는 Compose 명세
+# authors: [coralstay]
+# license: AGPL-3.0-only
+# status: draft
+# created_date: '2026-11-06'
+# updated_date: '2026-11-06'
+# ---
 # ==============================================================================
 # Database Containers Specification (OrbStack & Podman 호환 OCI 표준 Compose)
 # ==============================================================================

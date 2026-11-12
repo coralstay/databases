@@ -1,4 +1,13 @@
 #!/usr/bin/env bash
+# ---
+# title: locate
+# description: 실습 파일의 도서·장·절 위치를 찾는 locate.py를 알맞은 python3로 불러 주는 셸 래퍼
+# authors: [coralstay]
+# license: AGPL-3.0-only
+# status: draft
+# created_date: '2026-11-06'
+# updated_date: '2026-11-06'
+# ---
 # 실습 파일의 도서명, 몇 장, 몇 절, 몇 문단/항목을 출력하는 네비게이터
 # (handcrafted-cpp 파이프라인 Step 1 표준 구현)
 #

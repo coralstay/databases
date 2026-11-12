@@ -1,5 +1,14 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
+# ---
+# title: snippets
+# description: practice/ 아래 @snippet 태그 쿼리를 추출·검색하고 코드 해시로 사람 검증 상태를 관리하며 마크다운·블로그로 내보내는 스니펫 관리자
+# authors: [coralstay]
+# license: AGPL-3.0-only
+# status: draft
+# created_date: '2026-11-06'
+# updated_date: '2026-11-06'
+# ---
 """
 scripts/snippets.py
 Database & SQL Snippet Manager.
@@ -55,7 +64,7 @@ class SqlSnippet:
 
     @property
     def code_hash(self) -> str:
-        return hashlib.sha256(self.code.strip().encode("utf-8")).hexdigest()[:12]
+        return hashlib.sha256(self.code.strip().encode("utf-8")).hexdigest()[:12]  # ---- 1
 
     @property
     def symbol(self) -> str:
@@ -86,7 +95,7 @@ def parse_snippets_from_file(file_path: Path) -> List[SqlSnippet]:
         return []
 
     file_engine = "SQL"
-    for line in lines[:15]:
+    for line in lines[:15]:  # ---- 2
         m_eng = re.search(r"@engine:\s*([a-zA-Z0-9_]+)", line)
         if m_eng:
             file_engine = m_eng.group(1).upper()
@@ -108,7 +117,7 @@ def parse_snippets_from_file(file_path: Path) -> List[SqlSnippet]:
                 if SNIPPET_TAG_RE.search(cur):
                     break
                 code_lines.append(cur)
-                if cur.rstrip().endswith(";") and len(code_lines) >= 1:
+                if cur.rstrip().endswith(";") and len(code_lines) >= 1:  # ---- 3
                     j += 1
                     break
                 j += 1
@@ -145,7 +154,7 @@ def collect_all_snippets() -> List[SqlSnippet]:
                 # README.md 와 main.sql 이 중복 스니펫을 가질 수 있으므로 main.sql 우선 수집
                 parsed = parse_snippets_from_file(f)
                 for snip in parsed:
-                    key = f"{snip.title}:{snip.code_hash}"
+                    key = f"{snip.title}:{snip.code_hash}"  # ---- 4
                     if key not in seen_hashes:
                         seen_hashes.add(key)
                         all_snippets.append(snip)
@@ -158,7 +167,7 @@ def get_status_info(snip: SqlSnippet, reg: Dict[str, Any]) -> Tuple[str, str, Op
     if not entry:
         return "PENDING_REVIEW", "🟡 미검증 (Pending)", None
 
-    if entry.get("code_hash") == snip.code_hash:
+    if entry.get("code_hash") == snip.code_hash:  # ---- 5
         return "VERIFIED", "🟢 사람 검증 완료 (Verified)", entry
     else:
         return "OUTDATED", "🔴 코드 수정 감지 (Outdated)", entry
@@ -296,7 +305,7 @@ def export_markdown(snippets: List[SqlSnippet], out_path: Path):
         ])
 
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    out_path.write_text("\n".join(lines), encoding="utf-8")
+    out_path.write_text("\n".join(lines), encoding="utf-8")  # ---- 6
     print(f"✨ [내보내기 완료] 총 {len(snippets)}개 스니펫이 마크다운 문서로 저장되었습니다: {out_path}")
 
 
@@ -422,3 +431,21 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+# ======== 노트 ========
+# 1 코드 해시 12자리
+#   설명: 코드를 strip한 뒤 SHA-256의 앞 12자리만 쓴다. 공백만 달라진 경우는 같은 코드로 보고, 내용이 바뀌면 검증이 OUTDATED로 돌아간다.
+#   개념: 해시로 변조 감지
+# 2 @engine은 앞 15줄만 본다
+#   설명: 파일 앞쪽 15줄에서 @engine 주석을 찾는다. source-header 헤더가 9줄을 차지하므로 헤더가 지금보다 길어지면 이 줄이 15줄 밖으로 밀려 엔진이 기본값 SQL로 잡힌다.
+#   관련: scripts/runner_core.py (같은 주석을 파일 전체에서 정규식으로 찾음)
+# 3 스니펫 본문의 끝
+#   설명: 태그 다음 줄부터 처음 세미콜론으로 끝나는 줄까지를 본문으로 본다. 세미콜론 없이 끝나는 코드(MongoDB JS 등)는 다음 @snippet 태그나 파일 끝까지 이어진다.
+# 4 중복 제거 키
+#   설명: 제목과 코드 해시를 합친 키로 중복을 거른다. README.md와 main.sql이 같은 스니펫을 가질 때 먼저 수집한 하나만 남는다.
+# 5 검증 상태 판정
+#   설명: 레지스트리에 같은 제목이 있고 해시까지 같으면 VERIFIED, 제목은 있는데 해시가 다르면 OUTDATED, 제목이 없으면 PENDING_REVIEW다.
+#   관련: tips/snippets_registry.json
+# 6 생성 문서 덮어쓰기
+#   설명: tips/snippets.md는 이 함수가 매번 통째로 다시 쓰는 생성물이다. 손으로 단 source-header 헤더는 --export를 돌리면 사라진다.
+#   관련: tips/snippets.md

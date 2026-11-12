@@ -1,3 +1,12 @@
+---
+title: snippets
+description: snippets.py --export가 만드는 @snippet 코드 레지스트리 문서로, 스니펫마다 위치·SHA-256·사람 검증 상태를 적은 생성물
+authors: [coralstay]
+license: AGPL-3.0-only
+status: draft
+created_date: '2026-11-06'
+updated_date: '2026-11-06'
+---
 # 🧩 databases 코드 스니펫 레지스트리
 
 - 전체: 1개 (`VERIFIED` 0 · `PENDING_REVIEW` 1 · `OUTDATED` 0)

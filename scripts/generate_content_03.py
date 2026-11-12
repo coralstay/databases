@@ -1,5 +1,14 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
+# ---
+# title: generate_content_03
+# description: 친절한 SQL 튜닝 실습 트랙(practice/03_friendly_sql_tuning)의 스캐폴드를 만들고 검증하는 생성기
+# authors: [coralstay]
+# license: AGPL-3.0-only
+# status: draft
+# created_date: '2026-11-06'
+# updated_date: '2026-11-06'
+# ---
 """
 Generator for Content 03: 친절한 SQL 튜닝
 -> practice/03_friendly_sql_tuning/

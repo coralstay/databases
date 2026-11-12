@@ -1,4 +1,13 @@
 # -*- coding: utf-8 -*-
+# ---
+# title: content_registry
+# description: 18권 도서의 폴더 슬러그·제목·PDF·타겟 DBMS·컨테이너 서비스를 담고 id·슬러그·경로로 찾아 주는 콘텐츠 레지스트리(SSOT)
+# authors: [coralstay]
+# license: AGPL-3.0-only
+# status: draft
+# created_date: '2026-11-06'
+# updated_date: '2026-11-06'
+# ---
 """
 18권 데이터베이스 및 SQL 콘텐츠 전체 레지스트리 (Content Registry).
 프로젝트 내 모든 도서/콘텐츠의 메타데이터, 타겟 DBMS, 트랙 분류, PDF 경로를 단일 진실 공급원(SSOT)으로 관리합니다.

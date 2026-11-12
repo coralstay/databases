@@ -1,4 +1,13 @@
 #!/usr/bin/env bash
+# ---
+# title: test
+# description: 실습 폴더 하나의 test.sql/test.js 단언 검증을 runner_core.py의 --test 모드로 실행하는 래퍼
+# authors: [coralstay]
+# license: AGPL-3.0-only
+# status: draft
+# created_date: '2026-11-06'
+# updated_date: '2026-11-06'
+# ---
 # ==============================================================================
 # Database / SQL Test Runner
 # 사용법:

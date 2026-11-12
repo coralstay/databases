@@ -1,5 +1,14 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
+# ---
+# title: generate_content_08
+# description: 오라클 성능 고도화(데이터베이스 3대 튜닝요소) 실습 트랙(practice/08_oracle_adv_3_tuning_factors)의 스캐폴드를 만들고 검증하는 생성기
+# authors: [coralstay]
+# license: AGPL-3.0-only
+# status: draft
+# created_date: '2026-11-06'
+# updated_date: '2026-11-06'
+# ---
 """
 Generator for Content 08: 오라클 성능 고도화 (데이터베이스 3대 튜닝요소)
 -> practice/08_oracle_adv_3_tuning_factors/

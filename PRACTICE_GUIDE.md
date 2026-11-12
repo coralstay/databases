@@ -1,3 +1,12 @@
+---
+title: PRACTICE_GUIDE
+description: 탐색, 타이핑, 실행, 테스트, 디버깅, 스니펫 등록으로 이어지는 실습 루프와 쓰는 쉘 도구를 안내하는 운영 가이드
+authors: [coralstay]
+license: AGPL-3.0-only
+status: draft
+created_date: '2026-11-06'
+updated_date: '2026-11-06'
+---
 # 🚀 databases 완벽 실습 가이드 (Operational Practice Guide)
 
 > "교안을 펴고 (`locate.sh`) ➔ 직접 손으로 빚어 타이핑하고(Handcrafted) ➔ 쉘 스크립트로 0.1초 만에 검증하고 (`run.sh` / `test.sh`) ➔ 문제 발생 시 DB CLI와 실행 계획(`EXPLAIN`)으로 추적하며 ➔ 명품 쿼리는 사람이 검증하여 `tips/`에 영구 보관한다."

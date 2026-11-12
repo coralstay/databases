@@ -1,3 +1,12 @@
+---
+title: cheatsheet
+description: 학습 중 터미널 옆에 띄워 두는 7단계 실습 사이클, 컨테이너 제어, DB 접속, 튜닝 명령 치트시트
+authors: [coralstay]
+license: AGPL-3.0-only
+status: draft
+created_date: '2026-11-06'
+updated_date: '2026-11-06'
+---
 # 🛠️ Databases & SQL 빠른 명령어 치트시트 (tips/cheatsheet.md)
 
 > 💡 본 문서는 일상 학습 시 터미널 옆에 띄워두고 즉각 참조할 수 있는 핵심 명령어, 7단계 학습 사이클, Podman 컨테이너 제어, 주요 DB 접속 URL 및 튜닝 치트키를 모아둔 전용 치트시트입니다.
