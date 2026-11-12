@@ -1,3 +1,12 @@
+---
+title: PITFALLS
+description: '11_sql_recipes_data_analysis 책 05_사용자_분석 장 05_04_01_user_rfm_scoring_analysis 절의 실습에서 놓치기 쉬운 함정을 정리한 과제 문서(생성 파일)'
+authors: [coralstay]
+license: AGPL-3.0-only
+status: draft
+created_date: '2026-11-06'
+updated_date: '2026-11-06'
+---
 # ⚠️ 11_sql_recipes_data_analysis — 05_사용자_분석 / 05_04_01_user_rfm_scoring_analysis Pitfalls (실습 과제)
 
 ## 1. 언제 제대로 동작하지 않는가 (Failure Modes & Edge Cases)

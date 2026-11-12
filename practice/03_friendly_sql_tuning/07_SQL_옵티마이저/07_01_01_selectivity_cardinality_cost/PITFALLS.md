@@ -1,3 +1,12 @@
+---
+title: PITFALLS
+description: '03_friendly_sql_tuning 책 07_SQL_옵티마이저 장 07_01_01_selectivity_cardinality_cost 절의 실습에서 놓치기 쉬운 함정을 정리한 과제 문서(생성 파일)'
+authors: [coralstay]
+license: AGPL-3.0-only
+status: draft
+created_date: '2026-11-06'
+updated_date: '2026-11-06'
+---
 # ⚠️ 03_friendly_sql_tuning — 07_SQL_옵티마이저 / 07_01_01_selectivity_cardinality_cost Pitfalls (실습 과제)
 
 ## 1. 언제 제대로 동작하지 않는가 (Failure Modes & Edge Cases)

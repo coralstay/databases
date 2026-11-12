@@ -1,3 +1,12 @@
+-- ---
+-- title: test
+-- description: '01_real_mysql_1 책 04_아키텍처 장 04_02_03_innodb_mvcc_consistent_read 절의 실습 정답을 자동 검증하는 테스트 스크립트(생성 파일)'
+-- authors: [coralstay]
+-- license: AGPL-3.0-only
+-- status: draft
+-- created_date: '2026-11-06'
+-- updated_date: '2026-11-06'
+-- ---
 -- @engine: mysql
 -- 검증 테스트 스크립트
 SELECT balance = 1000 AS test_passed FROM member_account WHERE id = 1;

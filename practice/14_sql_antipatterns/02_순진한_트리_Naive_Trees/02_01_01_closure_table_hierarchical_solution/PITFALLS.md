@@ -1,3 +1,12 @@
+---
+title: PITFALLS
+description: '14_sql_antipatterns 책 02_순진한_트리_Naive_Trees 장 02_01_01_closure_table_hierarchical_solution 절의 실습에서 놓치기 쉬운 함정을 정리한 과제 문서(생성 파일)'
+authors: [coralstay]
+license: AGPL-3.0-only
+status: draft
+created_date: '2026-11-06'
+updated_date: '2026-11-06'
+---
 # ⚠️ 14_sql_antipatterns — 02_순진한_트리_Naive_Trees / 02_01_01_closure_table_hierarchical_solution Pitfalls (실습 과제)
 
 ## 1. 언제 제대로 동작하지 않는가 (Failure Modes & Edge Cases)

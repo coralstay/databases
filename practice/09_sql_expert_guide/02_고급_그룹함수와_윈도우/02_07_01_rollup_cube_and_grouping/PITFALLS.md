@@ -1,3 +1,12 @@
+---
+title: PITFALLS
+description: '09_sql_expert_guide 책 02_고급_그룹함수와_윈도우 장 02_07_01_rollup_cube_and_grouping 절의 실습에서 놓치기 쉬운 함정을 정리한 과제 문서(생성 파일)'
+authors: [coralstay]
+license: AGPL-3.0-only
+status: draft
+created_date: '2026-11-06'
+updated_date: '2026-11-06'
+---
 # ⚠️ 09_sql_expert_guide — 02_고급_그룹함수와_윈도우 / 02_07_01_rollup_cube_and_grouping Pitfalls (실습 과제)
 
 ## 1. 언제 제대로 동작하지 않는가 (Failure Modes & Edge Cases)

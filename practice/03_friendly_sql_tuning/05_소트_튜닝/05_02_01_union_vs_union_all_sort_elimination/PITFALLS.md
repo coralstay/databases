@@ -1,3 +1,12 @@
+---
+title: PITFALLS
+description: '03_friendly_sql_tuning 책 05_소트_튜닝 장 05_02_01_union_vs_union_all_sort_elimination 절의 실습에서 놓치기 쉬운 함정을 정리한 과제 문서(생성 파일)'
+authors: [coralstay]
+license: AGPL-3.0-only
+status: draft
+created_date: '2026-11-06'
+updated_date: '2026-11-06'
+---
 # ⚠️ 03_friendly_sql_tuning — 05_소트_튜닝 / 05_02_01_union_vs_union_all_sort_elimination Pitfalls (실습 과제)
 
 ## 1. 언제 제대로 동작하지 않는가 (Failure Modes & Edge Cases)

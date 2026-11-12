@@ -1,3 +1,12 @@
+-- ---
+-- title: schema
+-- description: '02_real_mysql_2 책 15_복제_Replication 장 15_02_01_gtid_based_replication_status 절의 실습 환경을 만드는 스키마와 목(Mock) 데이터 준비 스크립트(생성 파일)'
+-- authors: [coralstay]
+-- license: AGPL-3.0-only
+-- status: draft
+-- created_date: '2026-11-06'
+-- updated_date: '2026-11-06'
+-- ---
 -- @engine: mysql
 -- [사전 준비 스키마 및 Mock Data]
 -- 복제 상태 점검 환경

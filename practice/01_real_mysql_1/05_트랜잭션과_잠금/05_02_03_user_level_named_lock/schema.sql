@@ -1,3 +1,12 @@
+-- ---
+-- title: schema
+-- description: '01_real_mysql_1 책 05_트랜잭션과_잠금 장 05_02_03_user_level_named_lock 절의 실습 환경을 만드는 스키마와 목(Mock) 데이터 준비 스크립트(생성 파일)'
+-- authors: [coralstay]
+-- license: AGPL-3.0-only
+-- status: draft
+-- created_date: '2026-11-06'
+-- updated_date: '2026-11-06'
+-- ---
 -- @engine: mysql
 -- [사전 준비 스키마 및 Mock Data]
 -- 네임드 락은 테이블 생성 없이 메모리에서 동작
