@@ -130,6 +130,7 @@ def render_test_skeleton(item: Dict[str, Any], content_info) -> str:
 
 def scaffold_content(content_id: str, items: List[Dict[str, Any]], force: bool = False):
     from scripts.content_registry import get_content_by_id
+    from scripts.header_keep import keep_header
     content_info = get_content_by_id(content_id)
     if not content_info:
         raise ValueError(f"콘텐츠 ID {content_id}를 찾을 수 없습니다.")
@@ -163,14 +164,14 @@ def scaffold_content(content_id: str, items: List[Dict[str, Any]], force: bool =
         schema_code = item.get("schema_fixtures", "").strip()
         comment = "//" if code_ext == "js" else "--"
         schema_header = f"{comment} @engine: {engine}\n{comment} [사전 준비 스키마 및 Mock Data]\n"
-        schema_file.write_text(schema_header + schema_code + "\n", encoding="utf-8")  # ---- 3
+        schema_file.write_text(keep_header(schema_file, schema_header + schema_code + "\n"), encoding="utf-8")  # ---- 3
 
         # 3. expected_output.txt
         expected_output = item.get("expected_output", "").strip()
         expected_file.write_text(expected_output + "\n", encoding="utf-8")
 
         # 4. test.sql (항상 최신 갱신)
-        test_file.write_text(render_test_skeleton(item, content_info), encoding="utf-8")
+        test_file.write_text(keep_header(test_file, render_test_skeleton(item, content_info)), encoding="utf-8")
 
         # 5. main.sql (사용자 작성 코드 보존: force=False 이고 이미 존재하면 스킵!)
         if main_file.exists() and not force:  # ---- 4
@@ -246,7 +247,7 @@ verify_book = verify_content
 #   설명: MongoDB 실습은 JS라서 //, 나머지는 SQL이라서 --를 쓴다. main 스켈레톤의 주석 헤더와 파일 확장자가 같은 규칙을 따른다.
 #   관련: scripts/runner_core.py (@engine 주석을 정규식으로 읽어 엔진을 판별)
 # 3 schema 파일은 항상 덮어쓴다
-#   설명: schema.sql/js와 test, README는 데이터셋(ITEMS)에서 만들어지는 생성물이라 매번 새로 쓴다. 따라서 이 엔진을 다시 돌리면 그 파일에 단 source-header 헤더가 지워진다.
+#   설명: schema.sql/js와 test, README는 데이터셋(ITEMS)에서 만들어지는 생성물이라 매번 새로 쓴다. 다만 schema·test는 쓰기 직전에 scripts/header_keep.py의 keep_header로 기존 파일 맨 위의 source-header 헤더를 새 내용 앞에 그대로 붙이므로 다시 돌려도 헤더가 남는다. README는 헤더 대상이 아니라 그대로 덮어쓴다.
 #   관련: .source-header.json (practice/**/main.*만 제외)
 # 4 학습자 코드 보존
 #   설명: main 파일은 학습자가 직접 타이핑하는 곳이라 이미 있으면 --force 없이는 덮어쓰지 않는다. 그래서 main.*만 헤더 대상에서 빠진다.
