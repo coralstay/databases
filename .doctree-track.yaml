@@ -1,0 +1,15 @@
+schema_version: 1
+track: databases
+target_lang: sql
+content_langs:
+  - sql
+  - javascript
+cli_entrypoint: scripts/generate_all.py
+docs_in_readme: false
+gitignore_entries:
+  - /contents/
+  - /content_data/
+  - /scripts/content*_data/
+  - /practice/16_sqld_500/
+  - /practice/17_sqlp_1/
+  - /practice/18_sqlp_2/

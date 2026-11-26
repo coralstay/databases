@@ -21,8 +21,8 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_ROOT))
 
-from scripts.scaffold_engine import scaffold_content, verify_content
-from scripts.content01_data import ITEMS
+from scripts.scaffold_engine import load_content_items, scaffold_content, verify_content
+ITEMS = load_content_items("01")
 
 def main():
     parser = argparse.ArgumentParser(description="Generate practice scaffolds for Content 01 (Real MySQL 8.0 - 1권)")

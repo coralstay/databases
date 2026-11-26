@@ -24,6 +24,22 @@ from pathlib import Path
 from typing import List, Dict, Any
 
 REPO_ROOT = Path(__file__).resolve().parent.parent  # ---- 1
+_DOCTREE_SRC = REPO_ROOT.parent / "doctree" / "src"
+if _DOCTREE_SRC.is_dir() and str(_DOCTREE_SRC) not in sys.path:
+    sys.path.insert(0, str(_DOCTREE_SRC))
+
+
+def load_content_items(content_id: str) -> List[Dict[str, Any]]:
+    """통합 섹션형 `.txt` IR 우선(`content_data/` -> `scripts/` 폴백)으로 콘텐츠 항목을 로드한다."""
+    from doctree.pipeline.section_ir import load_book_items
+
+    pkg_name = f"content{content_id}_data"
+    for base in (REPO_ROOT / "content_data" / pkg_name, REPO_ROOT / "scripts" / pkg_name):
+        if base.is_dir():
+            items = load_book_items(base)
+            if items:
+                return items
+    raise ValueError(f"데이터셋을 찾을 수 없습니다: {pkg_name}")
 
 def render_readme(item: Dict[str, Any], content_info) -> str:
     num = item.get("num", "")

@@ -67,8 +67,9 @@ cat << 'EOF'
    python3 scripts/generate_content_01.py --verify # 개별 도서 모범 쿼리 유효성 검증
 
 ----------------------------------------------------------------------
-6. 도서 목차 OCR 및 텍스트 자동 추출 (macOS Apple Vision OCR)
-   ./scripts/ocr_pdf contents/<도서>.pdf /tmp/ocr_out 1 20
+6. 도서 목차 OCR 및 텍스트 자동 추출 (doctree 통합 Vision OCR)
+   doctree ocr databases --status                # 18권 PDF OCR 상태 확인
+   doctree ocr databases <도서명> --start 1 --end 20  # Apple Vision OCR 실행
 
 ======================================================================
 📖 핵심 문서 안내
