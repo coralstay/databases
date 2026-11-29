@@ -162,13 +162,21 @@ def parse_item_info(target_path: Path) -> Dict[str, Any]:
     }
 
 
+def _format_pdf_rel(pdf_name: str) -> str:
+    if not pdf_name or pdf_name == "-":
+        return ""
+    if "/" in pdf_name:
+        return f"  [contents/{pdf_name}]"
+    return f"  [contents/{Path(pdf_name).stem}/{pdf_name}]"
+
+
 def format_card(info: Dict[str, Any]) -> str:
     """터미널에 직관적인 카드 형식으로 출력합니다."""
     lines = [
         "==============================================================================",
         f" 🧭 [실습 위치 색인] {Path(info['rel_path']).name}",
         "==============================================================================",
-        f" • 원서 / 도서 : {info['content']}" + (f"  [contents/{info['pdf']}]" if info['pdf'] and info['pdf'] != '-' else ""),
+        f" • 원서 / 도서 : {info['content']}" + _format_pdf_rel(info.get("pdf", "")),
         f" • 대단원      : {info['chapter']}",
         f" • 문단 / 절   : {info['paragraph']}" + (f"  [원서 {info['page']}]" if info['page'] else ""),
         f" • 타겟 DBMS   : {info['dbms']} (컨테이너: {info['container']})",
