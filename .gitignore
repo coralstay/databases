@@ -36,3 +36,4 @@ practice/**/.skeleton/
 *.pdf
 *.epub
 .opensource/
+/.book-sources/
