@@ -5,7 +5,7 @@ authors: [coralstay, ai-antigravity]
 license: AGPL-3.0-only
 status: draft
 created_date: '2026-12-19'
-updated_date: '2026-12-19'
+updated_date: '2026-12-20'
 ---
 
 # databases 참고 자료 및 출처
@@ -29,8 +29,18 @@ updated_date: '2026-12-19'
 
 - **도서 바인딩 패키지 6종** (`.opensource/BOOK_OSS_MAP.json` · `MANIFEST.json`): `postgres` (`REL_17_2`), `mysql-server` (`mysql-8.0.40`), `sqlite` (`version-3.48.0`), `sqlite-doc` (`3.48.0`), `mongo` (`r8.0.4`), `sqlfluff` (`3.3.0`)
 - **컨테이너 · 런타임 도구** (`.tool-versions` · `.opensource/`): `python` (`3.14.11`), `podman` (`v6.1.4`), `docker-compose` (`v5.6.1`)
+- **테이블 리팩토링 · 스키마 마이그레이션 참조 도구** (`freeride/references/registry.yaml` 등록): `squawk` (PostgreSQL 마이그레이션 락·DDL 린터), `pgroll` (PostgreSQL 무중단 가역 스키마 마이그레이션), `gh-ost` (MySQL 무트리거 온라인 스키마 변경), `flyway` (버전 관리 SQL 마이그레이션)
 
-## 3. 적용 표준 및 보안 계약 (`scripts/` · `tests/`)
+## 3. 데이터베이스 테이블 리팩토링 표준 및 원전 ([`docs/database-table-refactoring.md`](../docs/database-table-refactoring.md))
+
+| 영역 | 원전 · 공식 규격 | 출처 URL |
+| :--- | :--- | :--- |
+| **진화적 데이터베이스 리팩토링** | Scott W. Ambler & Pramod J. Sadalage, *Refactoring Databases* (`ISBN 9780321293534`) | <https://martinfowler.com/articles/evodb.html> |
+| **무중단 전환 패턴** | Martin Fowler & Danilo Sato, *Parallel Change (Expand and Contract)* | <https://martinfowler.com/bliki/ParallelChange.html> |
+| **PostgreSQL 락-안전 DDL** | PostgreSQL Official Documentation — Explicit Locking & Online DDL | <https://www.postgresql.org/docs/current/explicit-locking.html> |
+| **MySQL 8.0 온라인 DDL** | MySQL 8.0 Reference Manual — InnoDB and Online DDL Operations | <https://dev.mysql.com/doc/refman/8.0/en/innodb-online-ddl.html> |
+
+## 4. 적용 표준 및 보안 계약 (`scripts/` · `tests/`)
 
 | 영역 | 적용 표준 · 규격 | 근거 위치 |
 | :--- | :--- | :--- |

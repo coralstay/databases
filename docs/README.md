@@ -5,7 +5,7 @@ authors: [coralstay, ai-antigravity]
 license: AGPL-3.0-only
 status: draft
 created_date: '2026-12-19'
-updated_date: '2026-12-19'
+updated_date: '2026-12-20'
 ---
 
 # databases 전체 문서 색인
@@ -22,6 +22,7 @@ updated_date: '2026-12-19'
 | **저장소 대문** | [`README.md`](../README.md) | 5단 요약 카드, 핵심 구조, 빠른 시작, 문서 지도 |
 | **트랙 · 미러링 규격** | [`docs/track-spec.md`](track-spec.md) | 1:1 디렉터리 미러링 규격, `.doctree-track.yaml` 메타데이터, 스크립트 6종 계약 |
 | **참고 자료 · 출처** | [`references/README.md`](../references/README.md) | 18종 대상 도서 코퍼스, 연결 오픈소스 8종, 적용 공학 표준 목록 |
+| **테이블 리팩토링 정본** | [`docs/database-table-refactoring.md`](database-table-refactoring.md) | Ambler·Sadalage 6대 범주, Expand-Migrate-Contract, 엔진별 락-안전 DDL 및 검증 게이트 |
 | **실습 진행 안내** | [`PRACTICE_GUIDE.md`](../PRACTICE_GUIDE.md) | 학습자용 실행·테스트·스켈레톤 복원·역추적·스니펫 6단계 명령 |
 | **프로젝트 구조 원문** | [`PROJECT_STRUCTURE.md`](../PROJECT_STRUCTURE.md) | `doctree scaffold handcrafted` 기준 6대 디렉터리 규격 요약 |
 | **사실 원장 (JSON)** | [`docs/docsync/facts.v1.json`](docsync/facts.v1.json) | `docsync` 오프라인 결정론 사실 원장 (`schema_version: 1`) |
